@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PINO MOTO SERVICE — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,600;0,800;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --darker: #111112;
+    --dark: #161618;
+    --panel: #1b1b1e;
+    --edge: #252528;
+    --bmw-blue: #1c6fe8;
+    --bmw-light: #5ba3f5;
+    --cfmoto-orange: #e85c1c;
+    --cfmoto-light: #f59655;
+    --ktm-orange: #e84c1c;
+    --ktm-red: #c0392b;
+    --kawasaki-green: #1ce84c;
+    --kawasaki-dark: #0fa632;
+    --mt09-purple: #8c1ce8;
+    --mt09-light: #ba5ff5;
+    --white: #f0eeea;
+    --muted: #6b6b72;
+    --accent-line: 1px solid rgba(255,255,255,0.07);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    overflow-x: hidden;
+  }
+
+  /* DIAGONAL SLASH DECO */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -20vh;
+    right: -10vw;
+    width: 60vw;
+    height: 120vh;
+    background: linear-gradient(135deg, transparent 50%, rgba(28,111,232,0.03) 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: var(--accent-line);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--bmw-blue); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--bmw-blue);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    padding: 0.45rem 1.4rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--bmw-light); }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 3rem 5rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.7) 60%, rgba(10,10,10,1) 100%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+    z-index: 0;
+  }
+  .hero-slash {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(to top right, var(--black) 50%, transparent 50%);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bmw-blue);
+    border: 1px solid var(--bmw-blue);
+    padding: 4px 12px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+  }
+  .hero-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    letter-spacing: 0.04em;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.5rem;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 2.6rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--bmw-blue); font-size: 1.4rem; }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ========== SECTION HEADER ========== */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--edge);
+  }
+
+  /* ========== MOTOS SECTION ========== */
+  .motos-section {
+    padding: 5rem 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .moto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2px;
+  }
+
+  .moto-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--panel);
+    cursor: pointer;
+    group: true;
+  }
+  .moto-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: 1;
+  }
+  .moto-card:hover::before { opacity: 1; }
+
+  .moto-card.bmw::before   { background: linear-gradient(135deg, rgba(28,111,232,0.18) 0%, transparent 60%); }
+  .moto-card.cfmoto::before { background: linear-gradient(135deg, rgba(232,92,28,0.18) 0%, transparent 60%); }
+  .moto-card.ktm::before    { background: linear-gradient(135deg, rgba(232,76,28,0.18) 0%, transparent 60%); }
+  .moto-card.kawasaki::before { background: linear-gradient(135deg, rgba(28,232,76,0.18) 0%, transparent 60%); }
+  .moto-card.mt09::before   { background: linear-gradient(135deg, rgba(140,28,232,0.18) 0%, transparent 60%); }
+
+  .moto-img-wrap {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+  }
+  .moto-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: brightness(0.85) saturate(1.1);
+  }
+  .moto-card:hover .moto-img-wrap img {
+    transform: scale(1.06);
+    filter: brightness(1) saturate(1.3);
+  }
+  .moto-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 55%);
+  }
+  .moto-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    font-family: 'Space Mono', monospace;
+    z-index: 2;
+  }
+  .bmw .moto-badge   { background: var(--bmw-blue); color: #fff; }
+  .cfmoto .moto-badge { background: var(--cfmoto-orange); color: #fff; }
+  .ktm .moto-badge    { background: var(--ktm-orange); color: #fff; }
+  .kawasaki .moto-badge { background: var(--kawasaki-green); color: #000; }
+  .mt09 .moto-badge   { background: var(--mt09-purple); color: #fff; }
+
+  .moto-info {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 2;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .bmw:hover .moto-info     { border-color: var(--bmw-blue); }
+  .cfmoto:hover .moto-info  { border-color: var(--cfmoto-orange); }
+  .ktm:hover .moto-info     { border-color: var(--ktm-orange); }
+  .kawasaki:hover .moto-info{ border-color: var(--kawasaki-green); }
+  .mt09:hover .moto-info    { border-color: var(--mt09-purple); }
+
+  .moto-brand {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .moto-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+  .bmw .moto-name     { color: var(--bmw-light); }
+  .cfmoto .moto-name  { color: var(--cfmoto-light); }
+  .ktm .moto-name     { color: var(--cfmoto-light); }
+  .kawasaki .moto-name{ color: var(--kawasaki-green); }
+  .mt09 .moto-name    { color: var(--mt09-light); }
+
+  .moto-specs {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .spec {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spec-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--white);
+  }
+  .spec-key {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .moto-desc {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    border-top: var(--accent-line);
+    padding-top: 0.8rem;
+  }
+
+  /* ========== SERVICES ========== */
+  .services-section {
+    padding: 5rem 3rem;
+    background: var(--darker);
+    position: relative;
+  }
+  .services-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--bmw-blue) 0%, var(--mt09-purple) 35%, var(--kawasaki-green) 65%, var(--cfmoto-orange) 100%);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--edge);
+    border: 1px solid var(--edge);
+  }
+  .service-item {
+    background: var(--darker);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .service-item::after {
+    content: attr(data-num);
+    position: absolute;
+    bottom: -0.5rem;
+    right: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    user-select: none;
+    transition: color 0.3s;
+  }
+  .service-item:hover { background: var(--panel); }
+  .service-item:hover::after { color: rgba(255,255,255,0.06); }
+
+  .service-icon {
+    width: 40px;
+    height: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .service-item:nth-child(1) .service-icon { background: var(--bmw-blue); }
+  .service-item:nth-child(2) .service-icon { background: var(--cfmoto-orange); }
+  .service-item:nth-child(3) .service-icon { background: var(--kawasaki-green); }
+  .service-item:nth-child(4) .service-icon { background: var(--mt09-purple); }
+  .service-item:nth-child(5) .service-icon { background: var(--ktm-orange); }
+  .service-item:nth-child(6) .service-icon { background: var(--bmw-light); }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    color: var(--white);
+  }
+  .service-desc {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ========== CONTACT ========== */
+  .contact-section {
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-left .big-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-left .big-text span { color: var(--bmw-blue); }
+  .contact-tagline {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 380px;
+  }
+
+  .contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .contact-card {
+    background: var(--panel);
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    color: var(--white);
+    transition: background 0.25s, transform 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    transition: opacity 0.25s;
+    opacity: 0;
+  }
+  .contact-card.instagram::before { background: linear-gradient(to bottom, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .contact-card.phone::before     { background: var(--kawasaki-green); }
+  .contact-card:hover { background: var(--dark); transform: translateX(4px); }
+  .contact-card:hover::before { opacity: 1; }
+
+  .contact-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--edge);
+    flex-shrink: 0;
+  }
+  .contact-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .contact-platform {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .contact-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+  }
+  .contact-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 1.2rem;
+    transition: transform 0.25s, color 0.25s;
+  }
+  .contact-card:hover .contact-arrow { transform: translateX(4px); color: var(--white); }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--darker);
+    border-top: var(--accent-line);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--bmw-blue); }
+  .footer-copy {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ========== ACCENT BAR ========== */
+  .color-bar {
+    height: 4px;
+    background: linear-gradient(90deg,
+      var(--bmw-blue) 0%,
+      var(--bmw-blue) 20%,
+      var(--cfmoto-orange) 20%,
+      var(--cfmoto-orange) 40%,
+      var(--ktm-orange) 40%,
+      var(--ktm-orange) 60%,
+      var(--kawasaki-green) 60%,
+      var(--kawasaki-green) 80%,
+      var(--mt09-purple) 80%,
+      var(--mt09-purple) 100%
+    );
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .motos-section, .services-section, .contact-section { padding: 3rem 1.5rem; }
+    .moto-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="color-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">PINO<span>.</span>MOTO</a>
+  <ul class="nav-links">
+    <li><a href="#motos">Motos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="tel:3107702421" class="nav-cta">Llamar ahora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-content">
+    <div class="hero-tag">// Especialistas en motos de alto rendimiento</div>
+    <h1 class="hero-title">
+      Pasión<br>
+      <em>por cada</em><br>
+      cilindro
+    </h1>
+    <p class="hero-sub">Servicio técnico especializado, venta y asesoría para las marcas más agresivas del mercado. Potencia real, mantenimiento real.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">Marcas premium</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Motos atendidas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTOS -->
+<section class="motos-section" id="motos">
+  <div class="section-header">
+    <span class="section-num">01 —</span>
+    <h2 class="section-title">Las bestias</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="moto-grid">
+
+    <!-- BMW S1000RR -->
+    <div class="moto-card bmw">
+      <div class="moto-badge">Superbike</div>
+      <div class="moto-img-wrap">
+        <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=800&q=80" alt="BMW S1000RR" loading="lazy">
+        <div class="moto-img-overlay"></div>
+      </div>
+      <div class="moto-info">
+        <div class="moto-brand">BMW Motorrad</div>
+        <div class="moto-name">S 1000 RR</div>
+        <div class="moto-specs">
+          <div class="spec"><span class="spec-val">210 CV</span><span class="spec-key">Potencia</span></div>
+          <div class="spec"><span class="spec-val">1000 cc</span><span class="spec-key">Motor</span></div>
+          <div class="spec"><span class="spec-val">193 kg</span><span class="spec-key">Peso</span></div>
+        </div>
+        <p class="moto-desc">La referencia absoluta en superbike de serie. Tecnología de competición en cada componente, desde el ShiftCam hasta el control de tracción dinámico.</p>
+      </div>
+    </div>
+
+    <!-- CF MOTO 450 -->
+    <div class="moto-card cfmoto">
+      <div class="moto-badge">Sport</div>
+      <div class="moto-img-wrap">
+        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80" alt="CF Moto 450" loading="lazy">
+        <div class="moto-img-overlay"></div>
+      </div>
+      <div class="moto-info">
+        <div class="moto-brand">CF Moto</div>
+        <div class="moto-name">450 SR</div>
+        <div class="moto-specs">
+          <div class="spec"><span class="spec-val">53 CV</span><span class="spec-key">Potencia</span></div>
+          <div class="spec"><span class="spec-val">449 cc</span><span class="spec-key">Motor</span></div>
+          <div class="spec"><span class="spec-val">175 kg</span><span class="spec-key">Peso</span></div>
+        </div>
+        <p class="moto-desc">La propuesta asiática que rompió esquemas. Diseño agresivo, bicilíndrico parallel twin y equipamiento premium a precio imbatible.</p>
+      </div>
+    </div>
+
+    <!-- KTM 1290 -->
+    <div class="moto-card ktm">
+      <div class="moto-badge">Adventure</div>
+      <div class="moto-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558981359-219d6364c9c8?w=800&q=80" alt="KTM 1290" loading="lazy">
+        <div class="moto-img-overlay"></div>
+      </div>
+      <div class="moto-info">
+        <div class="moto-brand">KTM</div>
+        <div class="moto-name">1290 Super Duke</div>
+        <div class="moto-specs">
+          <div class="spec"><span class="spec-val">180 CV</span><span class="spec-key">Potencia</span></div>
+          <div class="spec"><span class="spec-val">1301 cc</span><span class="spec-key">Motor</span></div>
+          <div class="spec"><span class="spec-val">189 kg</span><span class="spec-key">Peso</span></div>
+        </div>
+        <p class="moto-desc">El Beast. Bicilíndrico en V de 180 CV que redefine el concepto naked. Sin concesiones, sin límites. La moto más salvaje de la carretera.</p>
+      </div>
+    </div>
+
+    <!-- KAWASAKI ZX10R -->
+    <div class="moto-card kawasaki">
+      <div class="moto-badge">Superbike</div>
+      <div class="moto-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558980664-769d59546b3d?w=800&q=80" alt="Kawasaki ZX10R" loading="lazy">
+        <div class="moto-img-overlay"></div>
+      </div>
+      <div class="moto-info">
+        <div class="moto-brand">Kawasaki</div>
+        <div class="moto-name">Ninja ZX-10R</div>
+        <div class="moto-specs">
+          <div class="spec"><span class="spec-val">203 CV</span><span class="spec-key">Potencia</span></div>
+          <div class="spec"><span class="spec-val">998 cc</span><span class="spec-key">Motor</span></div>
+          <div class="spec"><span class="spec-val">207 kg</span><span class="spec-key">Peso</span></div>
+        </div>
+        <p class="moto-desc">Diez años dominando el WorldSBK. ADN de Ninja H2R en formato accesible. La combinación perfecta entre tecnología de carrera y uso en calle.</p>
+      </div>
+    </div>
+
+    <!-- MT-09 -->
+    <div class="moto-card mt09">
+      <div class="moto-badge">Naked</div>
+      <div class="moto-img-wrap">
+        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=800&q=80" alt="Yamaha MT09" loading="lazy">
+        <div class="moto-img-overlay"></div>
+      </div>
+      <div class="moto-info">
+        <div class="moto-brand">Yamaha</div>
+        <div class="moto-name">MT — 09</div>
+        <div class="moto-specs">
+          <div class="spec"><span class="spec-val">119 CV</span><span class="spec-key">Potencia</span></div>
+          <div class="spec"><span class="spec-val">890 cc</span><span class="spec-key">Motor</span></div>
+          <div class="spec"><span class="spec-val">193 kg</span><span class="spec-key">Peso</span></div>
+        </div>
+        <p class="moto-desc">El triple cilindros más popular del mundo. Carácter salvaje y electrónica avanzada. La naked que convirtió a miles en adictos a la adrenalina.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="services-section" id="servicios">
+  <div class="section-header">
+    <span class="section-num">02 —</span>
+    <h2 class="section-title">Servicios</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-item" data-num="01">
+      <div class="service-icon"></div>
+      <div class="service-name">Mantenimiento preventivo</div>
+      <p class="service-desc">Revisión completa de motor, frenos, suspensión y sistema eléctrico. Cambios de aceite, filtros y consumibles de alta calidad.</p>
+    </div>
+    <div class="service-item" data-num="02">
+      <div class="service-icon"></div>
+      <div class="service-name">Diagnóstico electrónico</div>
+      <p class="service-desc">Lectura y borrado de códigos de fallo con herramientas especializadas para BMW, KTM, Yamaha y Kawasaki.</p>
+    </div>
+    <div class="service-item" data-num="03">
+      <div class="service-icon"></div>
+      <div class="service-name">Suspensión & frenos</div>
+      <p class="service-desc">Puesta a punto de horquillas invertidas, amortiguadores y sistemas Brembo. Setup personalizado según peso y estilo de pilotaje.</p>
+    </div>
+    <div class="service-item" data-num="04">
+      <div class="service-icon"></div>
+      <div class="service-name">Modificaciones & tuning</div>
+      <p class="service-desc">Escapes Akrapovic y Arrow, remap de ECU, piezas de carbono y personalización completa de estética y performance.</p>
+    </div>
+    <div class="service-item" data-num="05">
+      <div class="service-icon"></div>
+      <div class="service-name">Venta de repuestos</div>
+      <p class="service-desc">Importación directa de repuestos originales y aftermarket. Stock permanente de consumibles para las marcas del portafolio.</p>
+    </div>
+    <div class="service-item" data-num="06">
+      <div class="service-icon"></div>
+      <div class="service-name">Asesoría de compra</div>
+      <p class="service-desc">Acompañamiento personalizado para elegir tu próxima moto. Revisión técnica pre-compra y financiamiento disponible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact-section" id="contacto">
+  <div class="contact-left">
+    <div class="big-text">
+      Hablemos<br>
+      de tu<br>
+      <span>moto.</span>
+    </div>
+    <p class="contact-tagline">Estamos en Envigado, Antioquia. Escríbenos por Instagram o llámanos directamente. Atención personalizada para cada propietario.</p>
+  </div>
+  <div class="contact-cards">
+
+    <a href="https://www.instagram.com/pino320pk" target="_blank" rel="noopener" class="contact-card instagram">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-platform">Instagram</div>
+        <div class="contact-value">@pino320pk</div>
+      </div>
+      <div class="contact-arrow">→</div>
+    </a>
+
+    <a href="tel:3107702421" class="contact-card phone">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.04 6.04l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.04z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-platform">Teléfono / WhatsApp</div>
+        <div class="contact-value">310 770 2421</div>
+      </div>
+      <div class="contact-arrow">→</div>
+    </a>
+
+    <a href="https://wa.me/573107702421?text=Hola!%20Vi%20tu%20portafolio%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" class="contact-card" style="border-left: none;">
+      <div class="contact-icon" style="border-color: #25D366; color: #25D366;">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-platform">WhatsApp</div>
+        <div class="contact-value">Mensaje directo</div>
+      </div>
+      <div class="contact-arrow">→</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PINO<span>.</span>MOTO</div>
+  <div class="footer-copy">© 2025 — Envigado, Antioquia — Todos los derechos reservados</div>
+</footer>
+
+</body>
+</html>
